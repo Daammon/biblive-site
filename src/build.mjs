@@ -113,6 +113,9 @@ const T = {
     },
     holdContact: 'Si tienes cualquier pregunta sobre tus datos, escríbenos a',
     nfTitle: 'Esta página no existe', nfText: 'Puede que el enlace esté mal escrito o que la página se haya movido.',
+    getPath: '/get/', getTitle: 'Descarga Biblive',
+    getLead: 'La Biblia y el Evangelio, palabra por palabra, cada día. Para ver, escuchar o leer.',
+    getMore: 'Conoce Biblive',
   },
   en: {
     home: '/en/', other: 'es', otherLabel: 'Español', otherShort: 'ES', locale: 'en_GB',
@@ -180,6 +183,9 @@ const T = {
     },
     holdContact: 'If you have any question about your data, write to',
     nfTitle: "This page doesn't exist", nfText: 'The link may be mistyped, or the page may have moved.',
+    getPath: '/en/get/', getTitle: 'Get Biblive',
+    getLead: 'The Bible and the Gospels, word for word, every day. To watch, listen to or read.',
+    getMore: 'Discover Biblive',
   },
 };
 
@@ -190,7 +196,7 @@ const LEGAL_PATHS = {
 };
 
 // ---------- layout ----------
-function head(lang, { title, description, path, alt, noindex = false }) {
+function head(lang, { title, description, path, alt, noindex = false, script = '' }) {
   const t = T[lang];
   const alts = alt
     ? `<link rel="alternate" hreflang="${lang}" href="${ORIGIN}${path}"><link rel="alternate" hreflang="${t.other}" href="${ORIGIN}${alt}"><link rel="alternate" hreflang="x-default" href="${ORIGIN}${lang === 'es' ? path : alt}">`
@@ -200,7 +206,7 @@ function head(lang, { title, description, path, alt, noindex = false }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src ${script ? "'self'" : "'none'"}; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -224,7 +230,7 @@ ${alts}
 <link rel="preload" href="/fonts/literata-600semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-400regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v=${cssVersion}">
-</head>`;
+${script ? `<script src="${script}" defer></script>\n` : ''}</head>`;
 }
 
 function header(lang, alt, sections = true) {
@@ -354,6 +360,28 @@ ${header(lang, alt)}
 ${footer(lang, alt)}`;
 }
 
+// ---------- /get: the one link in every social profile ----------
+// src/get.js sends phones straight to their store (with the Play install referrer or an App Store
+// campaign token) once that store's link is set in src/site.json. Until then, and on computers,
+// the page shows the store badges ("coming soon" while unset). Only this page runs a script.
+const getJsVersion = createHash('sha256').update(readFileSync(join(ROOT, 'src/get.js'))).digest('hex').slice(0, 8);
+function getPage(lang) {
+  const t = T[lang];
+  const alt = T[t.other].getPath;
+  return `${head(lang, { title: `${t.getTitle} · Biblive`, description: t.description, path: t.getPath, alt, noindex: true, script: `/get.js?v=${getJsVersion}` })}
+${header(lang, alt, false)}
+<main id="main" class="wrap notfound get" data-ios="${esc(cfg.stores.ios)}" data-android="${esc(cfg.stores.android)}">
+${glyph('get-glyph')}
+<p class="pill">${I.calendar}${t.launch}</p>
+<h1>${t.getTitle}</h1>
+<p class="lead">${t.getLead}</p>
+<div class="stores">${stores(lang)}</div>
+<p class="note">${t.trial}</p>
+<p><a href="${t.home}">${t.getMore}</a></p>
+</main>
+${footer(lang, alt)}`;
+}
+
 // ---------- legal ----------
 const slug = (s) =>
   s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -421,10 +449,12 @@ ${footer('es', '/en/')}`;
 // ---------- write ----------
 for (const lang of ['es', 'en']) {
   write(T[lang].home, home(lang));
+  write(T[lang].getPath, getPage(lang));
   for (const key of Object.keys(LEGAL_PATHS[lang])) write(LEGAL_PATHS[lang][key], legal(lang, key));
 }
 write('404.html', notFound());
 copyFileSync(join(ROOT, 'src/site.css'), join(OUT, 'site.css'));
+copyFileSync(join(ROOT, 'src/get.js'), join(OUT, 'get.js'));
 write('favicon.svg', glyph().replace('class=""', 'xmlns="http://www.w3.org/2000/svg"'));
 write(
   'site.webmanifest',
