@@ -41,8 +41,14 @@ const I = {
   phone: svg('<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/>'),
   playStore: svg('<path d="M5 3.5v17L19 12z"/>'),
 };
+// The app icon "Sprout" (D-083), copied from the app repo's apps/mobile/assets/brand/src/icon.svg; keep in step with it.
 const glyph = (cls = '') =>
-  `<svg class="${cls}" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#1F3A5F"/><circle cx="512" cy="445" r="181" fill="#D6A840"/><path fill="#FAF6EE" d="M135 528 507 577v228l-372-31zM519 577l370-49v246l-370 31z"/></svg>`;
+  `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#1F3A5F"/><g fill="#F7F4EE"><path d="M21.1 47.98C30.64 46.07 41.03 46.81 49.2 52.34V78.28C40.91 72.81 30.69 72.1 21.1 74Z"/><path d="M78.9 47.98C69.36 46.07 58.97 46.81 50.8 52.34V78.28C59.09 72.81 69.31 72.1 78.9 74Z"/></g><path fill="#E2B85C" d="M37 30.42C41.35 28.72 46.88 32.12 48.92 36.17L50.25 35.54C51.8 27.04 57.82 23.17 65.97 23.45C65.15 32.57 59.43 35.99 51.33 37.13V77A1.33 1.33 0 0 1 48.67 77V41.03C42.29 39.78 38.84 36.82 37 30.42Z"/></svg>`;
+// The wordmark (Playfair, gold leaf on the second i), rendered from the app's wordmark.html by src/brand.mjs: navy ink
+// on paper, cream ink in dark mode. The link around it carries the accessible name.
+const WM = JSON.parse(readFileSync(join(ROOT, 'src/wordmark.json'), 'utf8'));
+const wordmark = () =>
+  `<picture><source srcset="/img/wordmark-dark.png?v=${version('docs/img/wordmark-dark.png')}" media="(prefers-color-scheme: dark)" width="${WM.dark[0]}" height="${WM.dark[1]}"><img class="wordmark" src="/img/wordmark-light.png?v=${version('docs/img/wordmark-light.png')}" alt="" width="${WM.light[0]}" height="${WM.light[1]}"></picture>`;
 
 // ---------- copy ----------
 const T = {
@@ -196,7 +202,7 @@ const LEGAL_PATHS = {
 };
 
 // ---------- layout ----------
-function head(lang, { title, description, path, alt, noindex = false, script = '' }) {
+function head(lang, { title, description, path, alt, noindex = false, script = '', sync = false, connect = '' }) {
   const t = T[lang];
   const alts = alt
     ? `<link rel="alternate" hreflang="${lang}" href="${ORIGIN}${path}"><link rel="alternate" hreflang="${t.other}" href="${ORIGIN}${alt}"><link rel="alternate" hreflang="x-default" href="${ORIGIN}${lang === 'es' ? path : alt}">`
@@ -206,7 +212,7 @@ function head(lang, { title, description, path, alt, noindex = false, script = '
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src ${script ? "'self'" : "'none'"}; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src ${script ? "'self'" : "'none'"};${connect ? ` connect-src ${connect};` : ''} manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -230,7 +236,7 @@ ${alts}
 <link rel="preload" href="/fonts/literata-600semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-400regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v=${cssVersion}">
-${script ? `<script src="${script}" defer></script>\n` : ''}</head>`;
+${script ? `<script src="${script}"${sync ? '' : ' defer'}></script>\n` : ''}</head>`;
 }
 
 function header(lang, alt, sections = true) {
@@ -241,7 +247,7 @@ function header(lang, alt, sections = true) {
   return `<body>
 <a class="skip" href="#main">${t.skip}</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="${t.home}" aria-label="${t.homeLabel}">${glyph()}<span>Biblive</span></a>
+<a class="brand" href="${t.home}" aria-label="${t.homeLabel}">${glyph()}${wordmark()}</a>
 <nav aria-label="${lang === 'es' ? 'Principal' : 'Main'}">${sect}<a class="lang" href="${alt}" hreflang="${t.other}" lang="${t.other}" aria-label="${t.otherLabel}">${t.otherShort}</a></nav>
 </div></header>`;
 }
@@ -265,7 +271,7 @@ function footer(lang, alt) {
   const link = ([label, href]) => `<li><a href="${href}">${label}</a></li>`;
   return `<footer><div class="wrap">
 <div class="cols">
-<div class="about"><a class="brand" href="${t.home}" aria-label="${t.homeLabel}">${glyph()}<span>Biblive</span></a><p class="tag">${t.footAbout}</p></div>
+<div class="about"><a class="brand" href="${t.home}" aria-label="${t.homeLabel}">${glyph()}${wordmark()}</a><p class="tag">${t.footAbout}</p></div>
 <div><h2>${t.footLegal}</h2><ul>${link(t.privacy)}${link(t.terms)}${link(t.del)}</ul></div>
 <div><h2>${t.footContact}</h2><ul><li><a href="mailto:${cfg.email.hello}">${t.hello}</a></li><li><a href="mailto:${cfg.email.press}">${t.press}</a></li></ul></div>
 <div><h2>${t.footLang}</h2><ul><li><a href="${lang === 'es' ? '#' : alt}" ${lang === 'es' ? 'aria-current="page"' : 'hreflang="es" lang="es"'}>Español</a></li><li><a href="${lang === 'en' ? '#' : alt}" ${lang === 'en' ? 'aria-current="page"' : 'hreflang="en" lang="en"'}>English</a></li></ul></div>
@@ -382,6 +388,53 @@ ${glyph('get-glyph')}
 ${footer(lang, alt)}`;
 }
 
+// ---------- /regalo: the gift opening page ----------
+// Gift links are /regalo/<token>; the 404 page (src/gift-link.js) moves the token into the fragment
+// of this page, and src/regalo.js reads the gift from the app's public API (cfg.api) and hands the
+// claim to the app (cfg.app). The page is Spanish; the script switches it to English when the
+// browser's first language is not Spanish. noindex: every gift is private to its link.
+const version = (f) => createHash('sha256').update(readFileSync(join(ROOT, f))).digest('hex').slice(0, 8);
+const STAR = '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M32 2l7.6 20.9L62 24.6 44.3 38.4 50.5 60 32 47.6 13.5 60l6.2-21.6L2 24.6l22.4-1.7z"/></svg>';
+function giftPage() {
+  const t = T.es;
+  const api = new URL(cfg.api).origin;
+  return `${head('es', { title: 'Un regalo para ti · Biblive', description: 'Un año de pasajes diarios de la Biblia, como regalo.', path: '/regalo/', noindex: true, script: `/regalo.js?v=${version('src/regalo.js')}`, connect: api })}
+<body>
+<a class="skip" href="#main">${t.skip}</a>
+<header class="top"><div class="wrap"><a class="brand" href="/" aria-label="${t.homeLabel}">${glyph()}${wordmark()}</a></div></header>
+<main id="main" class="gift" data-api="${esc(api)}" data-origin="${ORIGIN}" data-scheme="${esc(cfg.app.scheme)}" data-android="${esc(cfg.app.androidPackage)}">
+<div class="wrap">
+<section data-state="loading"><div class="gift-star still">${STAR}</div><p class="lead" data-t="loading">Abriendo tu regalo…</p></section>
+<section data-state="waiting" hidden><div class="gift-star still">${STAR}</div><h1 id="w-title"></h1><p class="lead" id="w-body"></p></section>
+<section data-state="open" hidden>
+  <h1 id="o-title"></h1>
+  <button type="button" class="gift-star" id="star">${STAR}</button>
+  <p class="lead" id="tap" data-t="tapStar">Toca la estrella para abrir tu regalo</p>
+  <div id="reveal" class="reveal" tabindex="-1" hidden>
+    <blockquote class="ded"><p id="ded"></p><footer id="signed"></footer></blockquote>
+    <p class="verse" id="verse"></p>
+    <p class="from" id="from"></p>
+    <p data-t="yearBody">Un año de pasajes diarios de la Biblia: película, audio o texto. Sin pagos y sin renovación.</p>
+    <a class="btn claim" href="#" data-t="claim">Abrir mi regalo en la app</a>
+    <p class="note" id="claimed" data-t="claimed" hidden>Este regalo ya se ha abierto.</p>
+  </div>
+</section>
+<section data-state="gone" hidden><div class="gift-star still dim">${STAR}</div><h1 data-t="unavailable">Este regalo ya no está disponible.</h1><p class="lead" data-t="unavailableBody"></p><p><a href="/" data-t="home">Conoce Biblive</a></p></section>
+<section data-state="nolink" hidden><h1 data-t="nolinkTitle">Abre el enlace completo</h1><p class="lead" data-t="nolinkBody"></p><p><a href="/" data-t="home">Conoce Biblive</a></p></section>
+<section data-state="offline" hidden><div class="gift-star still">${STAR}</div><h1 data-t="offlineTitle">Tienes un regalo de Biblive</h1><p class="lead" data-t="offlineBody"></p><a class="btn claim" href="#" data-t="claim">Abrir mi regalo en la app</a></section>
+<aside id="install" class="install" hidden>
+  <h2 data-t="installTitle">¿Aún no tienes la app?</h2>
+  <p id="install-body" data-t="installBody"></p>
+  <p class="link" id="link"></p>
+  <button type="button" class="btn ghost" id="copy" data-t="copy">Copiar el enlace</button>
+  <p class="note" id="copied" role="status"></p>
+  <div class="stores">${stores('es')}</div>
+</aside>
+</div>
+</main>
+${footer('es', '/en/')}`;
+}
+
 // ---------- legal ----------
 const slug = (s) =>
   s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -437,7 +490,7 @@ ${footer(lang, alt)}`;
 
 function notFound() {
   const t = T.es;
-  return `${head('es', { title: `${t.nfTitle} · Biblive`, description: t.nfText, path: '/404.html', noindex: true })}
+  return `${head('es', { title: `${t.nfTitle} · Biblive`, description: t.nfText, path: '/404.html', noindex: true, script: `/gift-link.js?v=${version('src/gift-link.js')}`, sync: true })}
 ${header('es', '/en/', false)}
 <main id="main" class="wrap notfound">
 <p class="eyebrow">404</p><h1>${t.nfTitle}</h1><p class="lead">${t.nfText}</p>
@@ -453,8 +506,11 @@ for (const lang of ['es', 'en']) {
   for (const key of Object.keys(LEGAL_PATHS[lang])) write(LEGAL_PATHS[lang][key], legal(lang, key));
 }
 write('404.html', notFound());
+write('/regalo/', giftPage());
 copyFileSync(join(ROOT, 'src/site.css'), join(OUT, 'site.css'));
 copyFileSync(join(ROOT, 'src/get.js'), join(OUT, 'get.js'));
+copyFileSync(join(ROOT, 'src/regalo.js'), join(OUT, 'regalo.js'));
+copyFileSync(join(ROOT, 'src/gift-link.js'), join(OUT, 'gift-link.js'));
 write('favicon.svg', glyph().replace('class=""', 'xmlns="http://www.w3.org/2000/svg"'));
 write(
   'site.webmanifest',
