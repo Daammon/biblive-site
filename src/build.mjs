@@ -278,7 +278,7 @@ function footer(lang, alt) {
 <div class="cols">
 <div class="about"><a class="brand" href="${t.home}" aria-label="${t.homeLabel}">${glyph()}${wordmark()}</a><p class="tag">${t.footAbout}</p></div>
 <div><h2>${t.footLegal}</h2><ul>${link(t.privacy)}${link(t.terms)}${link(t.del)}</ul></div>
-<div><h2>${t.footContact}</h2><ul><li><a href="mailto:${cfg.email.hello}">${t.hello}</a></li><li><a href="mailto:${cfg.email.press}">${t.press}</a></li></ul></div>
+<div><h2>${t.footContact}</h2><ul><li><a href="mailto:${cfg.email.hello}">${t.hello}</a></li><li><a href="mailto:${cfg.email.press}">${t.press}</a></li><li><a href="/creadores/${lang === 'es' ? '' : '?lang=en'}">${lang === 'es' ? 'Programa de creadores' : 'Creator programme'}</a></li></ul></div>
 <div><h2>${t.footLang}</h2><ul><li><a href="${lang === 'es' ? '#' : alt}" ${lang === 'es' ? 'aria-current="page"' : 'hreflang="es" lang="es"'}>Español</a></li><li><a href="${lang === 'en' ? '#' : alt}" ${lang === 'en' ? 'aria-current="page"' : 'hreflang="en" lang="en"'}>English</a></li></ul></div>
 </div>
 <p class="copy">© ${new Date().getFullYear()} Biblive</p>
@@ -410,7 +410,8 @@ const pageCopy = (part) =>
 // escaped so no string can close the element.
 const copyJson = (part) => `<script type="application/json" id="page-copy">${JSON.stringify(pageCopy(part)).replace(/</g, '\\u003c')}</script>`;
 
-function i18nPage(part, { main, connect }) {
+// path: the page's folder; js: its own script in src/; noindex: private links (gift, pass, code).
+function i18nPage(part, { main, connect, path, js, noindex = true }) {
   const es = { ...COPY.es.page, ...COPY.es[part] };
   // tx: a Spanish default for an element that src/i18n.js translates.
   const tx = (key, tag = 'span', attrs = '') => `<${tag}${attrs ? ` ${attrs}` : ''} data-t="${key}">${esc(es[key])}</${tag}>`;
@@ -422,7 +423,7 @@ function i18nPage(part, { main, connect }) {
     return url ? `<a class="store" href="${esc(url)}" rel="noopener">${inner}</a>` : `<div class="store soon">${inner}</div>`;
   };
   const legal = (key, es, en) => `<li><a href="${es}" data-legal data-es="${es}" data-en="${en}" data-t="${key}">${esc(COPY.es.page[key])}</a></li>`;
-  return `${head('es', { title: es.pageTitle, description: es.description, path: `/${part === 'gift' ? 'regalo' : 'pase'}/`, noindex: true, script: [`/i18n.js?v=${version('src/i18n.js')}`, `/${part === 'gift' ? 'regalo' : 'pase'}.js?v=${version(`src/${part === 'gift' ? 'regalo' : 'pase'}.js`)}`], connect })}
+  return `${head('es', { title: es.pageTitle, description: es.description, path, noindex, script: [`/i18n.js?v=${version('src/i18n.js')}`, ...(js ? [`/${js}?v=${version(`src/${js}`)}`] : [])], connect })}
 <body>
 <a class="skip" href="#main" data-t="skip">${esc(es.skip)}</a>
 <header class="top"><div class="wrap">
@@ -455,6 +456,8 @@ const nolink = (tx) => `<section data-state="nolink" hidden>${tx('nolinkTitle', 
 function giftPage() {
   const api = new URL(cfg.api).origin;
   return i18nPage('gift', {
+    path: '/regalo/',
+    js: 'regalo.js',
     connect: api,
     main: (tx, store) => `<main id="main" class="gift" data-api="${esc(api)}" data-origin="${ORIGIN}" data-scheme="${esc(cfg.app.scheme)}" data-android="${esc(cfg.app.androidPackage)}">
 <div class="wrap">
@@ -485,6 +488,8 @@ ${installAside(tx, store)}
 // The family pass page (app docs/codes.md 4.4): static; src/pase.js reads the token and opens the app.
 function passPage() {
   return i18nPage('pass', {
+    path: '/pase/',
+    js: 'pase.js',
     main: (tx, store) => `<main id="main" class="gift pass" data-origin="${ORIGIN}" data-scheme="${esc(cfg.app.scheme)}" data-android="${esc(cfg.app.androidPackage)}">
 <div class="wrap">
 <section data-state="pass">
@@ -498,6 +503,75 @@ function passPage() {
 </section>
 ${nolink(tx)}
 ${installAside(tx, store)}
+</div>
+</main>`,
+  });
+}
+
+// The creator programme page (app docs/creator-portal.md): public and indexed. "Apply" goes to the creator
+// portal (cfg.portal); until it is published the page asks people to write instead.
+function creatorsPage() {
+  const C = COPY.es.creators;
+  return i18nPage('creators', {
+    path: '/creadores/',
+    noindex: false,
+    main: (tx) => `<main id="main" class="creators">
+<div class="wrap">
+<section class="hero-cr">
+  ${tx('eyebrow', 'p', 'class="eyebrow"')}
+  ${tx('title', 'h1')}
+  ${tx('lead', 'p', 'class="lead"')}
+  <p class="cta">${cfg.portal
+    ? `${tx('apply', 'a', `class="btn claim" href="${esc(cfg.portal)}/"`)} ${tx('portal', 'a', `class="btn ghost" href="${esc(cfg.portal)}/"`)}`
+    : tx('applySoon', 'a', `class="btn ghost" href="mailto:${cfg.email.hello}"`)}</p>
+</section>
+<section aria-labelledby="cr-terms">
+  ${tx('termsTitle', 'h2', 'id="cr-terms"')}
+  <ul class="cards">${['t1', 't2', 't3'].map((k) => `<li class="card">${tx(k, 'h3')}${tx(`${k}Body`, 'p')}</li>`).join('')}</ul>
+</section>
+<section aria-labelledby="cr-steps">
+  ${tx('stepsTitle', 'h2', 'id="cr-steps"')}
+  <ol class="steps">${['s1', 's2', 's3', 's4', 's5'].map((k) => tx(k, 'li')).join('')}</ol>
+</section>
+<section class="faq" aria-labelledby="cr-faq">
+  ${tx('faqTitle', 'h2', 'id="cr-faq"')}
+  ${['1', '2', '3', '4'].map((n) => `<details>${tx(`q${n}`, 'summary')}${tx(`a${n}`, 'p')}</details>`).join('')}
+</section>
+</div>
+</main>`,
+  });
+}
+
+// One creator's code page: biblive.app/regala/<code>. GitHub Pages has no file there, so the 404 page moves
+// the code into the fragment; src/regala.js reads the creator's public name from the app's API
+// (GET /v1/creators/{code}) and offers the code. Followers are credited only by entering the code.
+function codePage() {
+  const api = new URL(cfg.api).origin;
+  return i18nPage('code', {
+    path: '/regala/',
+    js: 'regala.js',
+    connect: api,
+    main: (tx, store) => `<main id="main" class="gift codepage" data-api="${esc(api)}" data-origin="${ORIGIN}" data-scheme="${esc(cfg.app.scheme)}" data-android="${esc(cfg.app.androidPackage)}">
+<div class="wrap">
+<section data-state="loading">${glyph('pass-glyph')}${tx('loading', 'p', 'class="lead"')}</section>
+<section data-state="code" hidden>
+  <img id="pic" class="creator-pic" alt="" hidden>
+  <h1 id="rec"></h1>
+  ${tx('lead', 'p', 'class="lead"')}
+  <p class="codebox"><span class="sr" data-t="codeLabel">${esc(COPY.es.code.codeLabel)}</span><strong id="code"></strong></p>
+  <p>${tx('openApp', 'a', 'class="btn claim" id="open" href="#"')} ${tx('copyCode', 'button', 'type="button" class="btn ghost" id="copycode"')}</p>
+  <p class="note" id="codecopied" role="status"></p>
+  ${tx('howTo', 'p', 'class="note"')}
+  <p class="note" id="disclosure"></p>
+</section>
+<section data-state="gone" hidden>${glyph('pass-glyph')}${tx('goneTitle', 'h1')}${tx('goneBody', 'p', 'class="lead"')}<p>${tx('home', 'a', 'href="/"')}</p></section>
+<section data-state="offline" hidden>${glyph('pass-glyph')}${tx('offlineTitle', 'h1')}${tx('offlineBody', 'p', 'class="lead"')}</section>
+${nolink(tx)}
+<aside id="install" class="install" hidden>
+  ${tx('installTitle', 'h2')}
+  ${tx('installCode', 'p')}
+  <div class="stores">${store('ios')}${store('android')}</div>
+</aside>
 </div>
 </main>`,
   });
@@ -576,10 +650,13 @@ for (const lang of ['es', 'en']) {
 write('404.html', notFound());
 write('/regalo/', giftPage());
 write('/pase/', passPage());
+write('/creadores/', creatorsPage());
+write('/regala/', codePage());
 copyFileSync(join(ROOT, 'src/site.css'), join(OUT, 'site.css'));
 copyFileSync(join(ROOT, 'src/get.js'), join(OUT, 'get.js'));
 copyFileSync(join(ROOT, 'src/regalo.js'), join(OUT, 'regalo.js'));
 copyFileSync(join(ROOT, 'src/pase.js'), join(OUT, 'pase.js'));
+copyFileSync(join(ROOT, 'src/regala.js'), join(OUT, 'regala.js'));
 copyFileSync(join(ROOT, 'src/i18n.js'), join(OUT, 'i18n.js'));
 copyFileSync(join(ROOT, 'src/gift-link.js'), join(OUT, 'gift-link.js'));
 write('favicon.svg', glyph().replace('class=""', 'xmlns="http://www.w3.org/2000/svg"'));
@@ -591,7 +668,7 @@ write(
     icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }],
   }, null, 2),
 );
-const indexable = ['/', '/en/', ...(PREVIEW_LEGAL ? [] : Object.values(LEGAL_PATHS).flatMap((p) => Object.entries(p)).filter(([k]) => !held.some((h) => h.endsWith(`/${k}`))).map(([, v]) => v))];
+const indexable = ['/', '/en/', '/creadores/', ...(PREVIEW_LEGAL ? [] : Object.values(LEGAL_PATHS).flatMap((p) => Object.entries(p)).filter(([k]) => !held.some((h) => h.endsWith(`/${k}`))).map(([, v]) => v))];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `  <url><loc>${ORIGIN}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 write('CNAME', 'biblive.app\n');
