@@ -246,3 +246,7 @@ button.gift-star:disabled{cursor:default;animation:none}
 .install .link{font:500 14px/1.4 var(--sans);color:#E9C46A;overflow-wrap:anywhere}
 .install .stores{justify-content:center;margin-top:16px}
 .gift .store.soon{color:var(--night-text);border-color:var(--night-line)}
+/* ---------- /pase: family pass page (same night sky as /regalo; app docs/codes.md 4.4) ---------- */
+.pass .pass-glyph{display:block;width:96px;height:96px;margin:8px auto 20px;border-radius:22px;box-shadow:0 0 0 1px rgba(243,239,230,.18),0 0 40px rgba(233,196,106,.25)}
+.pass .eyebrow{color:#E9C46A}
+.pass .btn.claim{margin-top:8px}
