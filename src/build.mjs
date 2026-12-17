@@ -435,6 +435,38 @@ function giftPage() {
 ${footer('es', '/en/')}`;
 }
 
+// Family pass page (app docs/codes.md 4.4): static; src/pase.js reads the token and opens the app.
+function passPage() {
+  const t = T.es;
+  return `${head('es', { title: 'Pase familiar · Biblive', description: 'Biblive gratis y para siempre, como regalo de tu familia.', path: '/pase/', noindex: true, script: `/pase.js?v=${version('src/pase.js')}` })}
+<body>
+<a class="skip" href="#main">${t.skip}</a>
+<header class="top"><div class="wrap"><a class="brand" href="/" aria-label="${t.homeLabel}">${glyph()}${wordmark()}</a></div></header>
+<main id="main" class="gift pass" data-origin="${ORIGIN}" data-scheme="${esc(cfg.app.scheme)}" data-android="${esc(cfg.app.androidPackage)}">
+<div class="wrap">
+<section data-state="pass">
+  ${glyph('pass-glyph')}
+  <p class="eyebrow" data-t="title">Pase familiar</p>
+  <h1 data-t="body">Alguien que te quiere te regala Biblive gratis y para siempre.</h1>
+  <p class="lead" data-t="what">Cada día, un pasaje de la Biblia para ver, escuchar o leer. Sin pagos y sin renovación.</p>
+  <a class="btn claim" id="activate" href="#" data-t="activate">Activar mi pase</a>
+  <p class="note" data-t="signInBody">Al activarlo, la app te pedirá iniciar sesión: el pase se guarda en tu cuenta, así lo conservas aunque cambies de teléfono.</p>
+  <p class="note" data-t="once">El enlace sirve para una sola cuenta.</p>
+</section>
+<section data-state="nolink" hidden><h1 data-t="nolinkTitle">Abre el enlace completo</h1><p class="lead" data-t="nolinkBody"></p><p><a href="/" data-t="home">Conoce Biblive</a></p></section>
+<aside id="install" class="install" hidden>
+  <h2 data-t="installTitle">¿Aún no tienes la app?</h2>
+  <p id="install-body" data-t="installBody"></p>
+  <p class="link" id="link"></p>
+  <button type="button" class="btn ghost" id="copy" data-t="copy">Copiar el enlace</button>
+  <p class="note" id="copied" role="status"></p>
+  <div class="stores">${stores('es')}</div>
+</aside>
+</div>
+</main>
+${footer('es', '/en/')}`;
+}
+
 // ---------- legal ----------
 const slug = (s) =>
   s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -507,9 +539,11 @@ for (const lang of ['es', 'en']) {
 }
 write('404.html', notFound());
 write('/regalo/', giftPage());
+write('/pase/', passPage());
 copyFileSync(join(ROOT, 'src/site.css'), join(OUT, 'site.css'));
 copyFileSync(join(ROOT, 'src/get.js'), join(OUT, 'get.js'));
 copyFileSync(join(ROOT, 'src/regalo.js'), join(OUT, 'regalo.js'));
+copyFileSync(join(ROOT, 'src/pase.js'), join(OUT, 'pase.js'));
 copyFileSync(join(ROOT, 'src/gift-link.js'), join(OUT, 'gift-link.js'));
 write('favicon.svg', glyph().replace('class=""', 'xmlns="http://www.w3.org/2000/svg"'));
 write(
