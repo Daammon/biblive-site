@@ -15,5 +15,6 @@
   "app": {
     "scheme": "dailybible",
     "androidPackage": "app.dailybible"
-  }
+  },
+  "portal": ""
 }
