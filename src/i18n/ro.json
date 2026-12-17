@@ -1,0 +1,62 @@
+{
+  "name": "Română",
+  "locale": "ro-RO",
+  "page": {
+    "skip": "Salt la conținut",
+    "homeLabel": "Biblive, acasă",
+    "language": "Limba",
+    "home": "Descoperă Biblive",
+    "nolinkTitle": "Deschide linkul complet",
+    "nolinkBody": "Acest link este incomplet. Întoarce-te la mesajul primit și deschide linkul în întregime.",
+    "installTitle": "Nu ai încă aplicația?",
+    "installBody": "Instalează Biblive, mergi la Setări → „Am un link de dar” și lipește acest link. Nu ți se va cere nicio plată.",
+    "copy": "Copiază linkul",
+    "copied": "Link copiat",
+    "soon": "În curând pe",
+    "getOn": "Disponibil pe",
+    "privacy": "Confidențialitate",
+    "terms": "Termeni",
+    "contact": "Scrie-ne",
+    "months": ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"],
+    "date": "{day} {month} {year}",
+    "dayOne": "1"
+  },
+  "gift": {
+    "pageTitle": "Un dar pentru tine · Biblive",
+    "description": "Un an de pasaje zilnice din Biblie, ca dar.",
+    "loading": "Se deschide darul…",
+    "waitingTitle": "{giver} are un dar pentru {name}",
+    "waitingBody": "Se deschide pe {date}.",
+    "forYou": "{name}, acesta este pentru tine",
+    "tapStar": "Atinge steaua pentru a-ți deschide darul",
+    "starLabel": "Deschide darul",
+    "signed": "— {name}",
+    "fromGiver": "Un dar de la {name}",
+    "yearBody": "Un an de pasaje zilnice din Biblie: film, audio sau text. Fără plată, fără reînnoire.",
+    "claim": "Deschide-mi darul în aplicație",
+    "claimed": "Acest dar a fost deja deschis. Îl găsești în aplicație, la Setări.",
+    "unavailable": "Acest dar nu mai este disponibil.",
+    "unavailableBody": "Poate a fost anulat sau a trecut termenul pentru a-l deschide. Dacă crezi că e o greșeală, întreabă persoana care ți l-a dăruit.",
+    "offlineTitle": "Ai un dar pe Biblive",
+    "offlineBody": "Nu l-am putut încărca acum. Îl poți deschide direct în aplicație.",
+    "installDesktop": "Deschide acest link pe telefon ca să primești darul în aplicație.",
+    "verses": {
+      "MAT.1.21": "Matei 1, 21",
+      "MAT.1.23": "Matei 1, 23",
+      "LUK.2.11": "Luca 2, 11",
+      "LUK.2.14": "Luca 2, 14",
+      "JHN.1.14": "Ioan 1, 14"
+    }
+  },
+  "pass": {
+    "pageTitle": "Pass de familie · Biblive",
+    "description": "Biblive gratuit, fără dată de încheiere, ca dar de la familia ta.",
+    "title": "Pass de familie",
+    "body": "Cineva care te iubește ți-a dăruit Biblive gratuit, fără dată de încheiere.",
+    "what": "În fiecare zi, un pasaj din Biblie pe care îl poți urmări, asculta sau citi. Fără plată, fără reînnoire.",
+    "activate": "Activează pass-ul",
+    "signInBody": "Când îl activezi, aplicația îți va cere să te conectezi: pass-ul rămâne în contul tău, așa că îl păstrezi și dacă schimbi telefonul.",
+    "once": "Linkul funcționează pentru un singur cont.",
+    "installDesktop": "Deschide acest link pe telefon ca să activezi pass-ul în aplicație."
+  }
+}

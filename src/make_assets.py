@@ -2,21 +2,27 @@
 Icons, the wordmark and the social preview images come from src/brand.mjs (the app's brand sources, D-083).
 
 Run with a Python that has fonttools, brotli and pillow:  python src/make_assets.py
+Only the Malayalam fonts (fonttools and brotli are enough):  python src/make_assets.py malayalam
 Sources: the app repo (../dailybible) for fonts and screenshots.
 """
+import os
+import sys
 from pathlib import Path
 
 from fontTools import subset
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-APP = ROOT.parent / "dailybible"
+# The app repo: ../dailybible, or the folder named by DAILYBIBLE.
+APP = Path(os.environ.get("DAILYBIBLE", ROOT.parent / "dailybible"))
 OUT = ROOT / "docs"
 FONTS = APP / "node_modules/@expo-google-fonts"
 SCREENS = APP / "build-output/screens/owner-2026-11-05-vc15"
 
 # Latin, Latin-1, Latin Extended-A (pl, ro), general punctuation, euro sign.
 UNICODES = "U+0000-00FF,U+0100-017F,U+0218-021B,U+2000-206F,U+20AC,U+2122,U+2190-2193"
+# Malayalam block, ZWNJ/ZWJ (chillu and conjunct control) and the dotted circle; same range as site.css.
+MALAYALAM = "U+0D00-0D7F,U+200C-200D,U+25CC"
 
 
 def fonts():
@@ -28,6 +34,17 @@ def fonts():
         src = FONTS / family / weight / f"{name}.ttf"
         dst = OUT / "fonts" / f"{family}-{weight.lower().replace('_', '-')}.woff2"
         subset.main([str(src), f"--unicodes={UNICODES}", "--flavor=woff2", "--layout-features=*",
+                     f"--output-file={dst}"])
+
+
+def malayalam_fonts():
+    """Noto Sans Malayalam (the app's Malayalam font, FR-L10N-003) for the /regalo/ and /pase/ pages.
+    Literata and Inter have no Malayalam; site.css loads these only when Malayalam text is on the page."""
+    (OUT / "fonts").mkdir(parents=True, exist_ok=True)
+    for weight in ["400Regular", "600SemiBold"]:
+        src = FONTS / "noto-sans-malayalam" / weight / f"NotoSansMalayalam_{weight}.ttf"
+        dst = OUT / "fonts" / f"noto-sans-malayalam-{weight.lower()}.woff2"
+        subset.main([str(src), f"--unicodes={MALAYALAM}", "--flavor=woff2", "--layout-features=*",
                      f"--output-file={dst}"])
 
 
@@ -47,7 +64,11 @@ def screens():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["malayalam"]:
+        malayalam_fonts()
+        sys.exit(0)
     fonts()
+    malayalam_fonts()
     (OUT / "img").mkdir(parents=True, exist_ok=True)
     screens()
     print("assets ok")

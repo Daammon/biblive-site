@@ -1,0 +1,62 @@
+{
+  "name": "Português",
+  "locale": "pt-BR",
+  "page": {
+    "skip": "Pular para o conteúdo",
+    "homeLabel": "Biblive, início",
+    "language": "Idioma",
+    "home": "Conheça o Biblive",
+    "nolinkTitle": "Abra o link completo",
+    "nolinkBody": "Este link está incompleto. Volte à mensagem que você recebeu e abra o link inteiro.",
+    "installTitle": "Ainda não tem o app?",
+    "installBody": "Instale o Biblive, vá em Configurações → “Tenho um link de presente” e cole este link. Nenhum pagamento será pedido.",
+    "copy": "Copiar o link",
+    "copied": "Link copiado",
+    "soon": "Em breve",
+    "getOn": "Baixe agora",
+    "privacy": "Privacidade",
+    "terms": "Termos",
+    "contact": "Fale conosco",
+    "months": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
+    "date": "{day} de {month} de {year}",
+    "dayOne": "1º"
+  },
+  "gift": {
+    "pageTitle": "Um presente para você · Biblive",
+    "description": "Um ano de trechos diários da Bíblia, como presente.",
+    "loading": "Abrindo seu presente…",
+    "waitingTitle": "{giver} tem um presente para {name}",
+    "waitingBody": "Ele poderá ser aberto no dia {date}.",
+    "forYou": "{name}, isto é para você",
+    "tapStar": "Toque na estrela para abrir seu presente",
+    "starLabel": "Abrir o presente",
+    "signed": "— {name}",
+    "fromGiver": "Um presente de {name}",
+    "yearBody": "Um ano de trechos diários da Bíblia: filme, áudio ou texto. Sem pagamento e sem renovação.",
+    "claim": "Abrir meu presente no app",
+    "claimed": "Este presente já foi aberto. Você vai encontrá-lo no app, em Configurações.",
+    "unavailable": "Este presente não está mais disponível.",
+    "unavailableBody": "Talvez tenha sido cancelado, ou o prazo para abri-lo tenha terminado. Se você acha que é um erro, pergunte a quem lhe deu o presente.",
+    "offlineTitle": "Você tem um presente do Biblive",
+    "offlineBody": "Não conseguimos carregá-lo agora. Você pode abri-lo diretamente no app.",
+    "installDesktop": "Abra este link no seu celular para receber o presente no app.",
+    "verses": {
+      "MAT.1.21": "Mateus 1,21",
+      "MAT.1.23": "Mateus 1,23",
+      "LUK.2.11": "Lucas 2,11",
+      "LUK.2.14": "Lucas 2,14",
+      "JHN.1.14": "João 1,14"
+    }
+  },
+  "pass": {
+    "pageTitle": "Passe familiar · Biblive",
+    "description": "O Biblive de graça e sem data de fim, como presente da sua família.",
+    "title": "Passe familiar",
+    "body": "Alguém que ama você lhe deu o Biblive de presente, de graça e sem data de fim.",
+    "what": "Todos os dias, um trecho da Bíblia para assistir, ouvir ou ler. Sem pagamento e sem renovação.",
+    "activate": "Ativar meu passe",
+    "signInBody": "Ao ativar, o app vai pedir que você entre na sua conta: o passe fica guardado nela, então continua com você mesmo se trocar de celular.",
+    "once": "O link vale para uma única conta.",
+    "installDesktop": "Abra este link no seu celular para ativar o passe no app."
+  }
+}

@@ -5,6 +5,9 @@
 @font-face{font-family:Inter;src:url(/fonts/inter-400regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url(/fonts/inter-500medium.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Inter;src:url(/fonts/inter-600semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+/* Malayalam (gift and pass pages): the app's Noto Sans Malayalam, fetched only when Malayalam text is shown. */
+@font-face{font-family:"Noto Sans Malayalam";src:url(/fonts/noto-sans-malayalam-400regular.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0D00-0D7F,U+200C-200D,U+25CC}
+@font-face{font-family:"Noto Sans Malayalam";src:url(/fonts/noto-sans-malayalam-600semibold.woff2) format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0D00-0D7F,U+200C-200D,U+25CC}
 
 :root{
   color-scheme:light dark;
@@ -13,8 +16,8 @@
   --eyebrow:#7A5A12;--candle-bg:#FBF3E0;--link:#1F3A5F;--glow:rgba(200,150,46,.18);
   --night:#0F1726;--night-surface:#162033;--night-text:#F3EFE6;--night-muted:#A9B1C0;--night-line:#3A4660;
   --green:#2E9E5B;--orange:#F08C00;--grey:#9AA0A6;
-  --serif:Literata,Georgia,"Times New Roman",serif;
-  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:Literata,"Noto Sans Malayalam",Georgia,"Times New Roman",serif;
+  --sans:Inter,"Noto Sans Malayalam",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --radius:20px;--radius-sm:14px;--wrap:1120px;--gutter:clamp(16px,4vw,32px);
 }
 @media (prefers-color-scheme:dark){:root{
@@ -250,3 +253,19 @@ button.gift-star:disabled{cursor:default;animation:none}
 .pass .pass-glyph{display:block;width:96px;height:96px;margin:8px auto 20px;border-radius:22px;box-shadow:0 0 0 1px rgba(243,239,230,.18),0 0 40px rgba(233,196,106,.25)}
 .pass .eyebrow{color:#E9C46A}
 .pass .btn.claim{margin-top:8px}
+
+/* Language switch and short footer (gift and pass pages) */
+.langpick{position:relative;display:inline-flex;align-items:center;color:var(--ink2)}
+.langpick[hidden]{display:none}
+.langpick svg{position:absolute;left:12px;width:18px;height:18px;pointer-events:none}
+.langpick select{appearance:none;-webkit-appearance:none;font:500 15px/1.2 var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line2);border-radius:10px;min-height:44px;padding:0 34px 0 38px;cursor:pointer;max-width:46vw;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.langpick select:hover{background-color:var(--sunk)}
+.langpick select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.langpick option{color:#17233A;background:#FFFFFF}
+footer.mini{padding:28px 0 32px}
+footer.mini ul{display:flex;flex-wrap:wrap;gap:4px 24px}
+footer.mini .copy{margin-top:12px;padding-top:0;border-top:0}
+/* Malayalam: no letter-spacing (it breaks conjuncts) and taller lines for its stacked vowel signs. */
+html[lang^="ml"] *{letter-spacing:0}
+html[lang^="ml"] .gift h1{line-height:1.4;font-size:clamp(26px,4.4vw,40px)}
+html[lang^="ml"] .gift .lead,html[lang^="ml"] .gift p,html[lang^="ml"] .install h2{line-height:1.7}

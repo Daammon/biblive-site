@@ -1,0 +1,62 @@
+{
+  "name": "Kreyòl ayisyen",
+  "locale": "ht-HT",
+  "page": {
+    "skip": "Ale nan kontni an",
+    "homeLabel": "Biblive, akèy",
+    "language": "Lang",
+    "home": "Dekouvri Biblive",
+    "nolinkTitle": "Louvri tout lyen an",
+    "nolinkBody": "Lyen sa a pa konplè. Retounen nan mesaj ou te resevwa a epi louvri tout lyen an.",
+    "installTitle": "Ou poko gen aplikasyon an?",
+    "installBody": "Enstale Biblive, ale nan Paramèt → “Mwen gen yon lyen kado” epi kole lyen sa a. Yo p ap mande w okenn peman.",
+    "copy": "Kopye lyen an",
+    "copied": "Lyen an kopye",
+    "soon": "Byento sou",
+    "getOn": "Telechaje l sou",
+    "privacy": "Vi prive",
+    "terms": "Kondisyon",
+    "contact": "Ekri nou",
+    "months": ["janvye", "fevriye", "mas", "avril", "me", "jen", "jiyè", "out", "septanm", "oktòb", "novanm", "desanm"],
+    "date": "{day} {month} {year}",
+    "dayOne": "1ye"
+  },
+  "gift": {
+    "pageTitle": "Yon kado pou ou · Biblive",
+    "description": "Yon ane pasaj nan Bib la chak jou, kòm kado.",
+    "loading": "N ap louvri kado w la…",
+    "waitingTitle": "{giver} gen yon kado pou {name}",
+    "waitingBody": "L ap louvri {date}.",
+    "forYou": "{name}, sa a se pou ou",
+    "tapStar": "Touche zetwal la pou louvri kado w la",
+    "starLabel": "Louvri kado a",
+    "signed": "— {name}",
+    "fromGiver": "Yon kado {name} ba ou",
+    "yearBody": "Yon ane pasaj nan Bib la chak jou: fim, odyo oswa tèks. Pa gen peman, li pa renouvle.",
+    "claim": "Louvri kado mwen nan aplikasyon an",
+    "claimed": "Yo deja louvri kado sa a. W ap jwenn li nan aplikasyon an, nan Paramèt.",
+    "unavailable": "Kado sa a pa disponib ankò.",
+    "unavailableBody": "Petèt yo te anile l, oswa tan pou louvri l la fin pase. Si ou panse se yon erè, mande moun ki te ba w li a.",
+    "offlineTitle": "Ou gen yon kado sou Biblive",
+    "offlineBody": "Nou pa t ka chaje l kounye a. Ou ka louvri l dirèkteman nan aplikasyon an.",
+    "installDesktop": "Louvri lyen sa a sou telefòn ou pou resevwa kado a nan aplikasyon an.",
+    "verses": {
+      "MAT.1.21": "Matye 1:21",
+      "MAT.1.23": "Matye 1:23",
+      "LUK.2.11": "Lik 2:11",
+      "LUK.2.14": "Lik 2:14",
+      "JHN.1.14": "Jan 1:14"
+    }
+  },
+  "pass": {
+    "pageTitle": "Pas fanmi · Biblive",
+    "description": "Biblive gratis, san dat fen, kòm kado fanmi w.",
+    "title": "Pas fanmi",
+    "body": "Yon moun ki renmen w ba ou Biblive gratis, san dat fen.",
+    "what": "Chak jou, yon pasaj nan Bib la pou gade, koute oswa li. Pa gen peman, li pa renouvle.",
+    "activate": "Aktive pas mwen",
+    "signInBody": "Lè w aktive l, aplikasyon an ap mande w konekte: pas la rete nan kont ou, konsa ou kenbe l menm si ou chanje telefòn.",
+    "once": "Lyen an mache pou yon sèl kont sèlman.",
+    "installDesktop": "Louvri lyen sa a sou telefòn ou pou aktive pas la nan aplikasyon an."
+  }
+}

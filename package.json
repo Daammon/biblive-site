@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node src/build.mjs",
-    "build:preview": "node src/build.mjs --preview-legal"
+    "build:preview": "node src/build.mjs --preview-legal",
+    "test": "node src/i18n-check.mjs"
   },
   "dependencies": {
     "marked": "^15.0.12"
