@@ -10,5 +10,10 @@
   "email": {
     "hello": "hola@biblive.app",
     "press": "prensa@biblive.app"
+  },
+  "api": "https://6uqzzsx4uc.execute-api.eu-central-1.amazonaws.com",
+  "app": {
+    "scheme": "dailybible",
+    "androidPackage": "app.dailybible"
   }
 }

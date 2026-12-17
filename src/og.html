@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Social preview (1200x630), rendered by src/brand.mjs: the app icon, the cream wordmark and the tagline on navy. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face { font-family: Inter; src: url('{{root}}/docs/fonts/inter-400regular.woff2') format('woff2'); }
+      html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #1F3A5F; }
+      .icon { position: absolute; left: 70px; top: 95px; width: 300px; height: 300px; border-radius: 66px; overflow: hidden; box-shadow: 0 0 0 2px rgba(247, 244, 238, .12); }
+      .icon svg { display: block; width: 100%; height: 100%; }
+      .text { position: absolute; left: 430px; top: 104px; width: 700px; font-family: Inter, sans-serif; }
+      .text img { display: block; height: 112px; margin-bottom: 30px; }
+      .tag { margin: 0; font-size: 40px; line-height: 56px; color: #E9C46A; }
+      .url { position: absolute; left: 430px; top: 512px; font: 30px Inter, sans-serif; color: #A9B1C0; }
+    </style>
+  </head>
+  <body>
+    <div class="icon"><!--ICON--></div>
+    <div class="text"><img src="{{root}}/docs/img/wordmark-dark.png" alt="" /><p class="tag">{{tagline}}</p></div>
+    <div class="url">biblive.app</div>
+  </body>
+</html>

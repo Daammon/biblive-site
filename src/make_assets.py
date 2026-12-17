@@ -1,12 +1,13 @@
-"""Builds the site's binary assets into docs/: subset web fonts, app screenshots, icons and the social preview image.
+"""Builds the site's binary assets into docs/: subset web fonts and app screenshots.
+Icons, the wordmark and the social preview images come from src/brand.mjs (the app's brand sources, D-083).
 
 Run with a Python that has fonttools, brotli and pillow:  python src/make_assets.py
-Sources: the app repo (../dailybible) for fonts and screenshots; the glyph matches brand/redes in Bible-film.
+Sources: the app repo (../dailybible) for fonts and screenshots.
 """
 from pathlib import Path
 
 from fontTools import subset
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT.parent / "dailybible"
@@ -14,7 +15,6 @@ OUT = ROOT / "docs"
 FONTS = APP / "node_modules/@expo-google-fonts"
 SCREENS = APP / "build-output/screens/owner-2026-11-05-vc15"
 
-NAVY, GOLD, CREAM = (31, 58, 95), (214, 168, 64), (250, 246, 238)
 # Latin, Latin-1, Latin Extended-A (pl, ro), general punctuation, euro sign.
 UNICODES = "U+0000-00FF,U+0100-017F,U+0218-021B,U+2000-206F,U+20AC,U+2122,U+2190-2193"
 
@@ -29,48 +29,6 @@ def fonts():
         dst = OUT / "fonts" / f"{family}-{weight.lower().replace('_', '-')}.woff2"
         subset.main([str(src), f"--unicodes={UNICODES}", "--flavor=woff2", "--layout-features=*",
                      f"--output-file={dst}"])
-
-
-def glyph(d, x0, y0, size, bg=NAVY):
-    """The app icon glyph (1024-unit design) drawn at (x0, y0) with the given size."""
-    k = size / 1024
-    p = lambda pts: [(x0 + x * k, y0 + y * k) for x, y in pts]
-    cx, cy, r = x0 + 512 * k, y0 + 445 * k, 181 * k
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=GOLD)
-    d.polygon(p([(135, 528), (507, 577), (507, 805), (135, 774)]), fill=CREAM)
-    d.polygon(p([(519, 577), (889, 528), (889, 774), (519, 805)]), fill=CREAM)
-
-
-def icons():
-    for size, name in [(180, "apple-touch-icon.png"), (512, "icon-512.png"), (192, "icon-192.png")]:
-        img = Image.new("RGB", (size, size), NAVY)
-        glyph(ImageDraw.Draw(img), 0, 0, size)
-        img.save(OUT / name, optimize=True)
-    img = Image.new("RGB", (48, 48), NAVY)
-    glyph(ImageDraw.Draw(img), 0, 0, 48)
-    img.save(OUT / "favicon.ico", sizes=[(48, 48), (32, 32), (16, 16)])
-
-
-def og(lang, tagline):
-    w, h = 1200, 630
-    img = Image.new("RGB", (w, h), NAVY)
-    d = ImageDraw.Draw(img)
-    glyph(d, 70, 95, 300)
-    serif = FONTS / "literata/600SemiBold/Literata_600SemiBold.ttf"
-    sans = FONTS / "inter/400Regular/Inter_400Regular.ttf"
-    d.text((420, 190), "Biblive", font=ImageFont.truetype(str(serif), 112), fill=CREAM, anchor="ls")
-    f = ImageFont.truetype(str(sans), 40)
-    y = 270
-    line = ""
-    for word in tagline.split():  # wrap to the text column
-        test = f"{line} {word}".strip()
-        if d.textlength(test, font=f) > 700:
-            d.text((420, y), line, font=f, fill=(233, 196, 106)); y += 56; line = word
-        else:
-            line = test
-    d.text((420, y), line, font=f, fill=(233, 196, 106))
-    d.text((420, 540), "biblive.app", font=ImageFont.truetype(str(sans), 30), fill=(169, 177, 192))
-    img.save(OUT / "img" / f"og-{lang}.png", optimize=True)
 
 
 def screens():
@@ -91,8 +49,5 @@ def screens():
 if __name__ == "__main__":
     fonts()
     (OUT / "img").mkdir(parents=True, exist_ok=True)
-    icons()
-    og("es", "La Biblia, palabra por palabra, un pasaje cada día.")
-    og("en", "The Bible, word for word, one passage every day.")
     screens()
     print("assets ok")
