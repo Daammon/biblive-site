@@ -1,0 +1,62 @@
+{
+  "name": "Polski",
+  "locale": "pl-PL",
+  "page": {
+    "skip": "Przejdź do treści",
+    "homeLabel": "Biblive, strona główna",
+    "language": "Język",
+    "home": "Poznaj Biblive",
+    "nolinkTitle": "Otwórz pełny link",
+    "nolinkBody": "Ten link jest niepełny. Wróć do otrzymanej wiadomości i otwórz go w całości.",
+    "installTitle": "Nie masz jeszcze aplikacji?",
+    "installBody": "Zainstaluj Biblive, otwórz Ustawienia → „Mam link do prezentu” i wklej ten link. Nikt nie poprosi Cię o zapłatę.",
+    "copy": "Skopiuj link",
+    "copied": "Link skopiowany",
+    "soon": "Wkrótce w",
+    "getOn": "Pobierz z",
+    "privacy": "Prywatność",
+    "terms": "Regulamin",
+    "contact": "Napisz do nas",
+    "months": ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"],
+    "date": "{day} {month} {year}",
+    "dayOne": "1"
+  },
+  "gift": {
+    "pageTitle": "Prezent dla Ciebie · Biblive",
+    "description": "Rok codziennych fragmentów Biblii w prezencie.",
+    "loading": "Otwieranie prezentu…",
+    "waitingTitle": "{giver} ma prezent dla: {name}",
+    "waitingBody": "Otwarcie: {date}.",
+    "forYou": "{name}, to dla Ciebie",
+    "tapStar": "Dotknij gwiazdy, aby otworzyć prezent",
+    "starLabel": "Otwórz prezent",
+    "signed": "— {name}",
+    "fromGiver": "Prezent od: {name}",
+    "yearBody": "Rok codziennych fragmentów Biblii: film, dźwięk lub tekst. Bez płatności i bez odnawiania.",
+    "claim": "Otwórz mój prezent w aplikacji",
+    "claimed": "Ten prezent został już otwarty. Znajdziesz go w aplikacji, w Ustawieniach.",
+    "unavailable": "Ten prezent nie jest już dostępny.",
+    "unavailableBody": "Możliwe, że został anulowany albo minął czas na jego otwarcie. Jeśli uważasz, że to pomyłka, zapytaj osobę, która Ci go podarowała.",
+    "offlineTitle": "Masz prezent w Biblive",
+    "offlineBody": "Nie udało się go teraz wczytać. Możesz otworzyć go bezpośrednio w aplikacji.",
+    "installDesktop": "Otwórz ten link na telefonie, aby odebrać prezent w aplikacji.",
+    "verses": {
+      "MAT.1.21": "Mt 1, 21",
+      "MAT.1.23": "Mt 1, 23",
+      "LUK.2.11": "Łk 2, 11",
+      "LUK.2.14": "Łk 2, 14",
+      "JHN.1.14": "J 1, 14"
+    }
+  },
+  "pass": {
+    "pageTitle": "Karnet rodzinny · Biblive",
+    "description": "Biblive za darmo i bez daty końca, w prezencie od rodziny.",
+    "title": "Karnet rodzinny",
+    "body": "Ktoś, kto Cię kocha, podarował Ci Biblive za darmo i bez daty końca.",
+    "what": "Codziennie fragment Biblii do obejrzenia, wysłuchania lub przeczytania. Bez płatności i bez odnawiania.",
+    "activate": "Aktywuj mój karnet",
+    "signInBody": "Przy aktywacji aplikacja poprosi Cię o zalogowanie się: karnet jest zapisany na Twoim koncie, więc zostaje także po zmianie telefonu.",
+    "once": "Link działa tylko dla jednego konta.",
+    "installDesktop": "Otwórz ten link na telefonie, aby aktywować karnet w aplikacji."
+  }
+}

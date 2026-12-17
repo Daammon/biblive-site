@@ -1,0 +1,62 @@
+{
+  "name": "Tagalog",
+  "locale": "fil-PH",
+  "page": {
+    "skip": "Lumaktaw sa nilalaman",
+    "homeLabel": "Biblive, home",
+    "language": "Wika",
+    "home": "Kilalanin ang Biblive",
+    "nolinkTitle": "Buksan ang buong link",
+    "nolinkBody": "Kulang ang link na ito. Bumalik sa mensaheng natanggap mo at buksan ang buong link.",
+    "installTitle": "Wala ka pang app?",
+    "installBody": "I-install ang Biblive, pumunta sa Mga setting → “May link ako ng regalo” at i-paste ang link na ito. Hindi ka hihingan ng bayad.",
+    "copy": "Kopyahin ang link",
+    "copied": "Nakopya ang link",
+    "soon": "Malapit na sa",
+    "getOn": "Kunin sa",
+    "privacy": "Privacy",
+    "terms": "Mga tuntunin",
+    "contact": "Sumulat sa amin",
+    "months": ["Enero", "Pebrero", "Marso", "Abril", "Mayo", "Hunyo", "Hulyo", "Agosto", "Setyembre", "Oktubre", "Nobyembre", "Disyembre"],
+    "date": "{month} {day}, {year}",
+    "dayOne": "1"
+  },
+  "gift": {
+    "pageTitle": "Isang regalo para sa iyo · Biblive",
+    "description": "Isang taon ng pang-araw-araw na talata ng Bibliya, bilang regalo.",
+    "loading": "Binubuksan ang regalo mo…",
+    "waitingTitle": "May regalo si {giver} para kay {name}",
+    "waitingBody": "Mabubuksan ito sa {date}.",
+    "forYou": "{name}, para sa iyo ito",
+    "tapStar": "I-tap ang bituin para buksan ang regalo mo",
+    "starLabel": "Buksan ang regalo",
+    "signed": "— {name}",
+    "fromGiver": "Regalo mula kay {name}",
+    "yearBody": "Isang taon ng pang-araw-araw na talata ng Bibliya: pelikula, audio o teksto. Walang bayad, hindi nagre-renew.",
+    "claim": "Buksan ang regalo ko sa app",
+    "claimed": "Nabuksan na ang regalong ito. Makikita mo ito sa app, sa Mga setting.",
+    "unavailable": "Hindi na available ang regalong ito.",
+    "unavailableBody": "Maaaring kinansela ito, o lumipas na ang panahon para buksan ito. Kung sa tingin mo ay pagkakamali ito, tanungin ang taong nagbigay nito sa iyo.",
+    "offlineTitle": "May regalo ka sa Biblive",
+    "offlineBody": "Hindi namin ito ma-load ngayon. Puwede mo itong buksan nang direkta sa app.",
+    "installDesktop": "Buksan ang link na ito sa telepono mo para matanggap ang regalo sa app.",
+    "verses": {
+      "MAT.1.21": "Mateo 1:21",
+      "MAT.1.23": "Mateo 1:23",
+      "LUK.2.11": "Lucas 2:11",
+      "LUK.2.14": "Lucas 2:14",
+      "JHN.1.14": "Juan 1:14"
+    }
+  },
+  "pass": {
+    "pageTitle": "Family pass · Biblive",
+    "description": "Libreng Biblive nang walang katapusan, regalo ng pamilya mo.",
+    "title": "Family pass",
+    "body": "Niregaluhan ka ng Biblive ng isang taong nagmamahal sa iyo: libre, at walang katapusan.",
+    "what": "Araw-araw, isang talata ng Bibliya na mapapanood, mapapakinggan o mababasa mo. Walang bayad, hindi nagre-renew.",
+    "activate": "I-activate ang pass ko",
+    "signInBody": "Kapag in-activate mo ito, hihilingin ng app na mag-sign in ka: naka-save ang pass sa account mo, kaya hindi ito mawawala kahit magpalit ka ng telepono.",
+    "once": "Para sa iisang account lang ang link.",
+    "installDesktop": "Buksan ang link na ito sa telepono mo para i-activate ang pass sa app."
+  }
+}

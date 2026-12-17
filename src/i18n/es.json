@@ -1,0 +1,62 @@
+{
+  "name": "Español",
+  "locale": "es-ES",
+  "page": {
+    "skip": "Saltar al contenido",
+    "homeLabel": "Biblive, inicio",
+    "language": "Idioma",
+    "home": "Conoce Biblive",
+    "nolinkTitle": "Abre el enlace completo",
+    "nolinkBody": "Este enlace está incompleto. Vuelve al mensaje que recibiste y ábrelo entero.",
+    "installTitle": "¿Aún no tienes la app?",
+    "installBody": "Instala Biblive, ve a Ajustes → «Tengo un enlace de regalo» y pega este enlace. No se te pedirá ningún pago.",
+    "copy": "Copiar el enlace",
+    "copied": "Enlace copiado",
+    "soon": "Próximamente en",
+    "getOn": "Descárgala en",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "contact": "Escríbenos",
+    "months": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    "date": "{day} de {month} de {year}",
+    "dayOne": "1"
+  },
+  "gift": {
+    "pageTitle": "Un regalo para ti · Biblive",
+    "description": "Un año de pasajes diarios de la Biblia, como regalo.",
+    "loading": "Abriendo tu regalo…",
+    "waitingTitle": "{giver} tiene un regalo para {name}",
+    "waitingBody": "Se abre el {date}.",
+    "forYou": "{name}, esto es para ti",
+    "tapStar": "Toca la estrella para abrir tu regalo",
+    "starLabel": "Abrir el regalo",
+    "signed": "— {name}",
+    "fromGiver": "Un regalo de {name}",
+    "yearBody": "Un año de pasajes diarios de la Biblia: película, audio o texto. Sin pagos y sin renovación.",
+    "claim": "Abrir mi regalo en la app",
+    "claimed": "Este regalo ya se ha abierto. Lo encontrarás en la app, en Ajustes.",
+    "unavailable": "Este regalo ya no está disponible.",
+    "unavailableBody": "Puede que se haya cancelado o que haya pasado el plazo para abrirlo. Si crees que es un error, pregunta a quien te lo regaló.",
+    "offlineTitle": "Tienes un regalo de Biblive",
+    "offlineBody": "No hemos podido cargarlo ahora mismo. Puedes abrirlo directamente en la app.",
+    "installDesktop": "Abre este enlace en tu móvil para recibir el regalo en la app.",
+    "verses": {
+      "MAT.1.21": "Mateo 1, 21",
+      "MAT.1.23": "Mateo 1, 23",
+      "LUK.2.11": "Lucas 2, 11",
+      "LUK.2.14": "Lucas 2, 14",
+      "JHN.1.14": "Juan 1, 14"
+    }
+  },
+  "pass": {
+    "pageTitle": "Pase familiar · Biblive",
+    "description": "Biblive gratis y para siempre, como regalo de tu familia.",
+    "title": "Pase familiar",
+    "body": "Alguien que te quiere te regala Biblive gratis y para siempre.",
+    "what": "Cada día, un pasaje de la Biblia para ver, escuchar o leer. Sin pagos y sin renovación.",
+    "activate": "Activar mi pase",
+    "signInBody": "Al activarlo, la app te pedirá iniciar sesión: el pase se guarda en tu cuenta, así lo conservas aunque cambies de teléfono.",
+    "once": "El enlace sirve para una sola cuenta.",
+    "installDesktop": "Abre este enlace en tu móvil para activar el pase en la app."
+  }
+}

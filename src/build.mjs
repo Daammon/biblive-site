@@ -9,6 +9,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { marked } from 'marked';
+import { LANGS, checkCopy, loadCopy } from './i18n-check.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const OUT = join(ROOT, 'docs');
@@ -18,6 +19,10 @@ const ORIGIN = 'https://biblive.app';
 const PREVIEW_LEGAL = process.argv.includes('--preview-legal');
 const vars = JSON.parse(readFileSync(join(ROOT, 'src/legal.json'), 'utf8'));
 const cfg = JSON.parse(readFileSync(join(ROOT, 'src/site.json'), 'utf8'));
+// Copy of the /regalo/ and /pase/ pages in the app's ten languages (src/i18n); checked against Spanish first.
+const COPY = loadCopy();
+const copyErrors = checkCopy(COPY);
+if (copyErrors.length) throw new Error(`src/i18n does not match Spanish:\n${copyErrors.join('\n')}`);
 // Cache-busting: the stylesheet URL changes whenever its content does.
 const cssVersion = createHash('sha256').update(readFileSync(join(ROOT, 'src/site.css'))).digest('hex').slice(0, 8);
 
@@ -236,7 +241,7 @@ ${alts}
 <link rel="preload" href="/fonts/literata-600semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-400regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v=${cssVersion}">
-${script ? `<script src="${script}"${sync ? '' : ' defer'}></script>\n` : ''}</head>`;
+${[].concat(script || []).map((src) => `<script src="${src}"${sync ? '' : ' defer'}></script>\n`).join('')}</head>`;
 }
 
 function header(lang, alt, sections = true) {
@@ -388,83 +393,114 @@ ${glyph('get-glyph')}
 ${footer(lang, alt)}`;
 }
 
-// ---------- /regalo: the gift opening page ----------
-// Gift links are /regalo/<token>; the 404 page (src/gift-link.js) moves the token into the fragment
-// of this page, and src/regalo.js reads the gift from the app's public API (cfg.api) and hands the
-// claim to the app (cfg.app). The page is Spanish; the script switches it to English when the
-// browser's first language is not Spanish. noindex: every gift is private to its link.
+// ---------- /regalo and /pase: gift and family pass pages, in the app's ten languages ----------
+// Gift links are /regalo/<token> and pass links /pase/<token>; the 404 page (src/gift-link.js) moves the
+// token into the fragment of these pages. Their copy lives in src/i18n/{lang}.json (page.* shared, gift.*
+// or pass.* per page) and is inlined below as JSON for every language; src/i18n.js picks the language
+// (browser order, Spanish fallback, a switch in the header) and fills each [data-t] element. The HTML is
+// rendered in Spanish, so the page still reads without scripts. noindex: every link is private.
 const version = (f) => createHash('sha256').update(readFileSync(join(ROOT, f))).digest('hex').slice(0, 8);
 const STAR = '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M32 2l7.6 20.9L62 24.6 44.3 38.4 50.5 60 32 47.6 13.5 60l6.2-21.6L2 24.6l22.4-1.7z"/></svg>';
-function giftPage() {
-  const t = T.es;
-  const api = new URL(cfg.api).origin;
-  return `${head('es', { title: 'Un regalo para ti · Biblive', description: 'Un año de pasajes diarios de la Biblia, como regalo.', path: '/regalo/', noindex: true, script: `/regalo.js?v=${version('src/regalo.js')}`, connect: api })}
+const GLOBE = svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>');
+
+// One page's copy for every language: page.* plus gift.* or pass.*, with the language name and locale.
+const pageCopy = (part) =>
+  Object.fromEntries(LANGS.map((l) => [l, { name: COPY[l].name, locale: COPY[l].locale, ...COPY[l].page, ...COPY[l][part] }]));
+// JSON inside <script type="application/json"> is data, not script, so the strict CSP allows it; "<" is
+// escaped so no string can close the element.
+const copyJson = (part) => `<script type="application/json" id="page-copy">${JSON.stringify(pageCopy(part)).replace(/</g, '\\u003c')}</script>`;
+
+function i18nPage(part, { main, connect }) {
+  const es = { ...COPY.es.page, ...COPY.es[part] };
+  // tx: a Spanish default for an element that src/i18n.js translates.
+  const tx = (key, tag = 'span', attrs = '') => `<${tag}${attrs ? ` ${attrs}` : ''} data-t="${key}">${esc(es[key])}</${tag}>`;
+  const options = LANGS.map((l) => `<option value="${l}" lang="${COPY[l].locale}"${l === 'es' ? ' selected' : ''}>${esc(COPY[l].name)}</option>`).join('');
+  const store = (k) => {
+    const url = cfg.stores[k];
+    const [icon, name] = k === 'ios' ? [I.phone, 'App Store'] : [I.playStore, 'Google Play'];
+    const inner = `${icon}<span>${tx(url ? 'getOn' : 'soon', 'small')}<strong>${name}</strong></span>`;
+    return url ? `<a class="store" href="${esc(url)}" rel="noopener">${inner}</a>` : `<div class="store soon">${inner}</div>`;
+  };
+  const legal = (key, es, en) => `<li><a href="${es}" data-legal data-es="${es}" data-en="${en}" data-t="${key}">${esc(COPY.es.page[key])}</a></li>`;
+  return `${head('es', { title: es.pageTitle, description: es.description, path: `/${part === 'gift' ? 'regalo' : 'pase'}/`, noindex: true, script: [`/i18n.js?v=${version('src/i18n.js')}`, `/${part === 'gift' ? 'regalo' : 'pase'}.js?v=${version(`src/${part === 'gift' ? 'regalo' : 'pase'}.js`)}`], connect })}
 <body>
-<a class="skip" href="#main">${t.skip}</a>
-<header class="top"><div class="wrap"><a class="brand" href="/" aria-label="${t.homeLabel}">${glyph()}${wordmark()}</a></div></header>
-<main id="main" class="gift" data-api="${esc(api)}" data-origin="${ORIGIN}" data-scheme="${esc(cfg.app.scheme)}" data-android="${esc(cfg.app.androidPackage)}">
+<a class="skip" href="#main" data-t="skip">${esc(es.skip)}</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/" aria-label="${esc(es.homeLabel)}" data-t-label="homeLabel">${glyph()}${wordmark()}</a>
+<label class="langpick" hidden>${GLOBE}<span class="sr" data-t="language">${esc(es.language)}</span><select id="lang">${options}</select></label>
+</div></header>
+${main(tx, store)}
+${copyJson(part)}
+<footer class="mini"><div class="wrap">
+<ul>${legal('privacy', '/privacidad/', '/en/privacy/')}${legal('terms', '/terminos/', '/en/terms/')}<li><a href="mailto:${cfg.email.hello}" data-t="contact">${esc(es.contact)}</a></li></ul>
+<p class="copy">© ${new Date().getFullYear()} Biblive</p>
+</div></footer>
+</body>
+</html>
+`;
+}
+
+const installAside = (tx, store) => `<aside id="install" class="install" hidden>
+  ${tx('installTitle', 'h2')}
+  ${tx('installBody', 'p', 'id="install-body"')}
+  <p class="link" id="link"></p>
+  ${tx('copy', 'button', 'type="button" class="btn ghost" id="copy"')}
+  <p class="note" id="copied" role="status"></p>
+  <div class="stores">${store('ios')}${store('android')}</div>
+</aside>`;
+const nolink = (tx) => `<section data-state="nolink" hidden>${tx('nolinkTitle', 'h1')}${tx('nolinkBody', 'p', 'class="lead"')}<p>${tx('home', 'a', 'href="/"')}</p></section>`;
+
+// The gift opening page: src/regalo.js reads the gift from the app's public API (cfg.api) and hands the
+// claim to the app (cfg.app).
+function giftPage() {
+  const api = new URL(cfg.api).origin;
+  return i18nPage('gift', {
+    connect: api,
+    main: (tx, store) => `<main id="main" class="gift" data-api="${esc(api)}" data-origin="${ORIGIN}" data-scheme="${esc(cfg.app.scheme)}" data-android="${esc(cfg.app.androidPackage)}">
 <div class="wrap">
-<section data-state="loading"><div class="gift-star still">${STAR}</div><p class="lead" data-t="loading">Abriendo tu regalo…</p></section>
+<section data-state="loading"><div class="gift-star still">${STAR}</div>${tx('loading', 'p', 'class="lead"')}</section>
 <section data-state="waiting" hidden><div class="gift-star still">${STAR}</div><h1 id="w-title"></h1><p class="lead" id="w-body"></p></section>
 <section data-state="open" hidden>
   <h1 id="o-title"></h1>
-  <button type="button" class="gift-star" id="star">${STAR}</button>
-  <p class="lead" id="tap" data-t="tapStar">Toca la estrella para abrir tu regalo</p>
+  <button type="button" class="gift-star" id="star" aria-label="${esc(COPY.es.gift.starLabel)}" data-t-label="starLabel">${STAR}</button>
+  ${tx('tapStar', 'p', 'class="lead" id="tap"')}
   <div id="reveal" class="reveal" tabindex="-1" hidden>
     <blockquote class="ded"><p id="ded"></p><footer id="signed"></footer></blockquote>
     <p class="verse" id="verse"></p>
     <p class="from" id="from"></p>
-    <p data-t="yearBody">Un año de pasajes diarios de la Biblia: película, audio o texto. Sin pagos y sin renovación.</p>
-    <a class="btn claim" href="#" data-t="claim">Abrir mi regalo en la app</a>
-    <p class="note" id="claimed" data-t="claimed" hidden>Este regalo ya se ha abierto.</p>
+    ${tx('yearBody', 'p')}
+    ${tx('claim', 'a', 'class="btn claim" href="#"')}
+    ${tx('claimed', 'p', 'class="note" id="claimed" hidden')}
   </div>
 </section>
-<section data-state="gone" hidden><div class="gift-star still dim">${STAR}</div><h1 data-t="unavailable">Este regalo ya no está disponible.</h1><p class="lead" data-t="unavailableBody"></p><p><a href="/" data-t="home">Conoce Biblive</a></p></section>
-<section data-state="nolink" hidden><h1 data-t="nolinkTitle">Abre el enlace completo</h1><p class="lead" data-t="nolinkBody"></p><p><a href="/" data-t="home">Conoce Biblive</a></p></section>
-<section data-state="offline" hidden><div class="gift-star still">${STAR}</div><h1 data-t="offlineTitle">Tienes un regalo de Biblive</h1><p class="lead" data-t="offlineBody"></p><a class="btn claim" href="#" data-t="claim">Abrir mi regalo en la app</a></section>
-<aside id="install" class="install" hidden>
-  <h2 data-t="installTitle">¿Aún no tienes la app?</h2>
-  <p id="install-body" data-t="installBody"></p>
-  <p class="link" id="link"></p>
-  <button type="button" class="btn ghost" id="copy" data-t="copy">Copiar el enlace</button>
-  <p class="note" id="copied" role="status"></p>
-  <div class="stores">${stores('es')}</div>
-</aside>
+<section data-state="gone" hidden><div class="gift-star still dim">${STAR}</div>${tx('unavailable', 'h1')}${tx('unavailableBody', 'p', 'class="lead"')}<p>${tx('home', 'a', 'href="/"')}</p></section>
+${nolink(tx)}
+<section data-state="offline" hidden><div class="gift-star still">${STAR}</div>${tx('offlineTitle', 'h1')}${tx('offlineBody', 'p', 'class="lead"')}${tx('claim', 'a', 'class="btn claim" href="#"')}</section>
+${installAside(tx, store)}
 </div>
-</main>
-${footer('es', '/en/')}`;
+</main>`,
+  });
 }
 
-// Family pass page (app docs/codes.md 4.4): static; src/pase.js reads the token and opens the app.
+// The family pass page (app docs/codes.md 4.4): static; src/pase.js reads the token and opens the app.
 function passPage() {
-  const t = T.es;
-  return `${head('es', { title: 'Pase familiar · Biblive', description: 'Biblive gratis y para siempre, como regalo de tu familia.', path: '/pase/', noindex: true, script: `/pase.js?v=${version('src/pase.js')}` })}
-<body>
-<a class="skip" href="#main">${t.skip}</a>
-<header class="top"><div class="wrap"><a class="brand" href="/" aria-label="${t.homeLabel}">${glyph()}${wordmark()}</a></div></header>
-<main id="main" class="gift pass" data-origin="${ORIGIN}" data-scheme="${esc(cfg.app.scheme)}" data-android="${esc(cfg.app.androidPackage)}">
+  return i18nPage('pass', {
+    main: (tx, store) => `<main id="main" class="gift pass" data-origin="${ORIGIN}" data-scheme="${esc(cfg.app.scheme)}" data-android="${esc(cfg.app.androidPackage)}">
 <div class="wrap">
 <section data-state="pass">
   ${glyph('pass-glyph')}
-  <p class="eyebrow" data-t="title">Pase familiar</p>
-  <h1 data-t="body">Alguien que te quiere te regala Biblive gratis y para siempre.</h1>
-  <p class="lead" data-t="what">Cada día, un pasaje de la Biblia para ver, escuchar o leer. Sin pagos y sin renovación.</p>
-  <a class="btn claim" id="activate" href="#" data-t="activate">Activar mi pase</a>
-  <p class="note" data-t="signInBody">Al activarlo, la app te pedirá iniciar sesión: el pase se guarda en tu cuenta, así lo conservas aunque cambies de teléfono.</p>
-  <p class="note" data-t="once">El enlace sirve para una sola cuenta.</p>
+  ${tx('title', 'p', 'class="eyebrow"')}
+  ${tx('body', 'h1')}
+  ${tx('what', 'p', 'class="lead"')}
+  ${tx('activate', 'a', 'class="btn claim" id="activate" href="#"')}
+  ${tx('signInBody', 'p', 'class="note"')}
+  ${tx('once', 'p', 'class="note"')}
 </section>
-<section data-state="nolink" hidden><h1 data-t="nolinkTitle">Abre el enlace completo</h1><p class="lead" data-t="nolinkBody"></p><p><a href="/" data-t="home">Conoce Biblive</a></p></section>
-<aside id="install" class="install" hidden>
-  <h2 data-t="installTitle">¿Aún no tienes la app?</h2>
-  <p id="install-body" data-t="installBody"></p>
-  <p class="link" id="link"></p>
-  <button type="button" class="btn ghost" id="copy" data-t="copy">Copiar el enlace</button>
-  <p class="note" id="copied" role="status"></p>
-  <div class="stores">${stores('es')}</div>
-</aside>
+${nolink(tx)}
+${installAside(tx, store)}
 </div>
-</main>
-${footer('es', '/en/')}`;
+</main>`,
+  });
 }
 
 // ---------- legal ----------
@@ -544,6 +580,7 @@ copyFileSync(join(ROOT, 'src/site.css'), join(OUT, 'site.css'));
 copyFileSync(join(ROOT, 'src/get.js'), join(OUT, 'get.js'));
 copyFileSync(join(ROOT, 'src/regalo.js'), join(OUT, 'regalo.js'));
 copyFileSync(join(ROOT, 'src/pase.js'), join(OUT, 'pase.js'));
+copyFileSync(join(ROOT, 'src/i18n.js'), join(OUT, 'i18n.js'));
 copyFileSync(join(ROOT, 'src/gift-link.js'), join(OUT, 'gift-link.js'));
 write('favicon.svg', glyph().replace('class=""', 'xmlns="http://www.w3.org/2000/svg"'));
 write(
