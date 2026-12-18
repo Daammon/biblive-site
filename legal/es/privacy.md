@@ -57,7 +57,7 @@ Tu tradición se guarda **cifrada** con su propia clave, no se incluye en la ana
 | ----------------------------------------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | Amazon Web Services EMEA SARL                                     | Alojamiento, base de datos, distribución de vídeo                   | UE (Fráncfort); las copias de vídeo en ubicaciones de CloudFront no contienen datos personales |
 | Google Ireland Ltd (Google Play, Firebase Cloud Messaging, Crashlytics) | Distribución y cobro en Android, recordatorios, informes de errores | UE/EE. UU. — Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo            |
-| Google Ireland Ltd (Google Workspace)                             | Correo de contacto (@biblive.app)                                   | UE/EE. UU. — mismas garantías                                                                  |
+| Google Ireland Ltd (Google Workspace)                             | Correo de contacto (@dam-corp.com)                                   | UE/EE. UU. — mismas garantías                                                                  |
 | Apple Distribution International Ltd (App Store)                  | Distribución y cobro en iPhone y iPad                               | Según las condiciones de Apple                                                                 |
 | GitHub, Inc. (GitHub Pages)                                       | Alojamiento de este sitio web; registra direcciones IP por seguridad | EE. UU. — Marco de Privacidad de Datos UE-EE. UU.                                              |
 

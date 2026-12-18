@@ -57,7 +57,7 @@ Your tradition is stored **encrypted** with its own key, is not included in anal
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | Amazon Web Services EMEA SARL                                           | Hosting, database, video delivery                                   | EU (Frankfurt); video copies at CloudFront edge locations contain no personal data |
 | Google Ireland Ltd (Google Play, Firebase Cloud Messaging, Crashlytics) | Distribution and billing on Android, reminders, crash reports       | EU/US — EU–US Data Privacy Framework and standard contractual clauses              |
-| Google Ireland Ltd (Google Workspace)                                   | Contact e-mail (@biblive.app)                                       | EU/US — same safeguards                                                            |
+| Google Ireland Ltd (Google Workspace)                                   | Contact e-mail (@dam-corp.com)                                       | EU/US — same safeguards                                                            |
 | Apple Distribution International Ltd (App Store)                        | Distribution and billing on iPhone and iPad                         | Under Apple's terms                                                                |
 | GitHub, Inc. (GitHub Pages)                                             | Hosting of this website; logs IP addresses for security             | US — EU–US Data Privacy Framework                                                  |
 
