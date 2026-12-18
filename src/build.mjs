@@ -97,7 +97,7 @@ const T = {
     plansEyebrow: 'Dos planes, cada día', plansTitle: 'La Biblia y el Evangelio, cada día',
     plansText: 'Cada día tienes un pasaje de la Biblia y otro de los Evangelios. Con uno ya completas el día; el otro te espera si quieres más. Sigue los dos o solo uno, y cámbialo en Ajustes cuando quieras. Tu calendario y tu racha se mantienen.',
     plans: [
-      ['Biblia completa', 'Del Génesis al Apocalipsis', 'Pasajes de toda la Biblia repartidos a lo largo del año, en el orden que marca el calendario.'],
+      ['Biblia completa', 'Del Génesis al Apocalipsis', 'Toda la Biblia, palabra por palabra, repartida a lo largo del año en el orden que marca el calendario: unas 80 horas de vídeo.'],
       ['Evangelios', 'La vida de Jesús', 'Un pasaje de los cuatro Evangelios cada día del año: sus palabras, sus milagros, su Pasión y su Resurrección.'],
     ],
     ctaEyebrow: 'Empieza hoy', ctaTitle: 'Pruébala 7 días gratis',
@@ -168,7 +168,7 @@ const T = {
     plansEyebrow: 'Two plans, every day', plansTitle: 'The Bible and the Gospels, every day',
     plansText: 'Every day there is a passage from the Bible and one from the Gospels. One is enough to complete the day; the other is there if you want more. Follow both or just one, and change it in Settings whenever you like. Your calendar and streak stay with you.',
     plans: [
-      ['Whole Bible', 'From Genesis to Revelation', 'Passages from the whole Bible spread across the year, in the order the calendar sets.'],
+      ['Whole Bible', 'From Genesis to Revelation', 'The whole Bible, word for word, spread across the year in the order the calendar sets: about 80 hours of video.'],
       ['Gospels', 'The life of Jesus', 'One passage from the four Gospels every day of the year: his words, his miracles, his Passion and his Resurrection.'],
     ],
     ctaEyebrow: 'Start today', ctaTitle: 'Try it free for 7 days',
