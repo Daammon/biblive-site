@@ -32,6 +32,8 @@
     "starLabel": "Deschide darul",
     "signed": "— {name}",
     "fromGiver": "Un dar de la {name}",
+    "greetingFrom": "Un salut de la {name}",
+    "greetingNotFilm": "Înregistrat de {name}. Nu face parte din filmul biblic.",
     "yearBody": "Biblia completă, cuvânt cu cuvânt: aproximativ 80 de ore de video, un pasaj pe zi timp de un an. Film, audio sau text. Fără plată, fără reînnoire.",
     "claim": "Deschide-mi darul în aplicație",
     "claimed": "Acest dar a fost deja deschis. Îl găsești în aplicație, la Setări.",

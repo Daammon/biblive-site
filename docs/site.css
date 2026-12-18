@@ -237,6 +237,10 @@ button.gift-star:disabled{cursor:default;animation:none}
 .reveal{margin-top:8px;outline:none}
 .ded{margin:8px auto 20px;max-width:30em;background:#FAF6EE;color:#17233A;border-radius:var(--radius);padding:28px 28px 22px;text-align:left;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 .ded p{color:#17233A;font:400 clamp(19px,2.4vw,22px)/1.5 var(--serif);font-style:italic;margin:0;white-space:pre-line;max-width:none}
+.greeting{margin:0 auto 20px;max-width:30em;text-align:center}
+.greeting figcaption{font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#E2C46F;margin-bottom:10px}
+.greeting video{display:block;margin:0 auto;width:min(260px,70%);aspect-ratio:9/16;border-radius:var(--radius);background:#000}
+.greeting .note{margin-top:10px}
 .ded footer{padding:0;border:0;margin-top:14px;font:600 16px var(--sans);color:#5B6474;text-align:right}
 .gift .verse{font:600 15px var(--sans);color:#E9C46A}
 .gift .from{font-size:15px;color:var(--night-muted)}

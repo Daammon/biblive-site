@@ -32,6 +32,8 @@
     "starLabel": "Otwórz prezent",
     "signed": "— {name}",
     "fromGiver": "Prezent od: {name}",
+    "greetingFrom": "Pozdrowienie: {name}",
+    "greetingNotFilm": "Nagranie: {name}. Nie jest częścią filmu biblijnego.",
     "yearBody": "Cała Biblia, słowo w słowo: około 80 godzin wideo, jeden fragment dziennie przez rok. Film, dźwięk lub tekst. Bez płatności i bez odnawiania.",
     "claim": "Otwórz mój prezent w aplikacji",
     "claimed": "Ten prezent został już otwarty. Znajdziesz go w aplikacji, w Ustawieniach.",

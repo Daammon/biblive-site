@@ -32,6 +32,8 @@
     "starLabel": "Apri il regalo",
     "signed": "— {name}",
     "fromGiver": "Un regalo di {name}",
+    "greetingFrom": "Un saluto da {name}",
+    "greetingNotFilm": "Registrato da {name}. Non fa parte del film biblico.",
     "yearBody": "La Bibbia completa, parola per parola: circa 80 ore di video, un brano al giorno per un anno. Film, audio o testo. Nessun pagamento, nessun rinnovo.",
     "claim": "Apri il mio regalo nell’app",
     "claimed": "Questo regalo è già stato aperto. Lo trovi nell’app, in Impostazioni.",

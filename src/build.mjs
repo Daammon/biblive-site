@@ -207,7 +207,7 @@ const LEGAL_PATHS = {
 };
 
 // ---------- layout ----------
-function head(lang, { title, description, path, alt, noindex = false, script = '', sync = false, connect = '' }) {
+function head(lang, { title, description, path, alt, noindex = false, script = '', sync = false, connect = '', media = '' }) {
   const t = T[lang];
   const alts = alt
     ? `<link rel="alternate" hreflang="${lang}" href="${ORIGIN}${path}"><link rel="alternate" hreflang="${t.other}" href="${ORIGIN}${alt}"><link rel="alternate" hreflang="x-default" href="${ORIGIN}${lang === 'es' ? path : alt}">`
@@ -217,7 +217,7 @@ function head(lang, { title, description, path, alt, noindex = false, script = '
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src ${script ? "'self'" : "'none'"};${connect ? ` connect-src ${connect};` : ''} manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:${media ? ` ${media}` : ''};${media ? ` media-src ${media};` : ''} style-src 'self'; font-src 'self'; script-src ${script ? "'self'" : "'none'"};${connect ? ` connect-src ${connect};` : ''} manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -411,7 +411,7 @@ const pageCopy = (part) =>
 const copyJson = (part) => `<script type="application/json" id="page-copy">${JSON.stringify(pageCopy(part)).replace(/</g, '\\u003c')}</script>`;
 
 // path: the page's folder; js: its own script in src/; noindex: private links (gift, pass, code).
-function i18nPage(part, { main, connect, path, js, noindex = true }) {
+function i18nPage(part, { main, connect, media, path, js, noindex = true }) {
   const es = { ...COPY.es.page, ...COPY.es[part] };
   // tx: a Spanish default for an element that src/i18n.js translates.
   const tx = (key, tag = 'span', attrs = '') => `<${tag}${attrs ? ` ${attrs}` : ''} data-t="${key}">${esc(es[key])}</${tag}>`;
@@ -423,7 +423,7 @@ function i18nPage(part, { main, connect, path, js, noindex = true }) {
     return url ? `<a class="store" href="${esc(url)}" rel="noopener">${inner}</a>` : `<div class="store soon">${inner}</div>`;
   };
   const legal = (key, es, en) => `<li><a href="${es}" data-legal data-es="${es}" data-en="${en}" data-t="${key}">${esc(COPY.es.page[key])}</a></li>`;
-  return `${head('es', { title: es.pageTitle, description: es.description, path, noindex, script: [`/i18n.js?v=${version('src/i18n.js')}`, ...(js ? [`/${js}?v=${version(`src/${js}`)}`] : [])], connect })}
+  return `${head('es', { title: es.pageTitle, description: es.description, path, noindex, script: [`/i18n.js?v=${version('src/i18n.js')}`, ...(js ? [`/${js}?v=${version(`src/${js}`)}`] : [])], connect, media })}
 <body>
 <a class="skip" href="#main" data-t="skip">${esc(es.skip)}</a>
 <header class="top"><div class="wrap">
@@ -459,6 +459,8 @@ function giftPage() {
     path: '/regalo/',
     js: 'regalo.js',
     connect: api,
+    // FR-CRE-007: the creator's greeting clip and its still, from short-lived signed URLs.
+    media: cfg.greetings ? new URL(cfg.greetings).origin : '',
     main: (tx, store) => `<main id="main" class="gift" data-api="${esc(api)}" data-origin="${ORIGIN}" data-scheme="${esc(cfg.app.scheme)}" data-android="${esc(cfg.app.androidPackage)}">
 <div class="wrap">
 <section data-state="loading"><div class="gift-star still">${STAR}</div>${tx('loading', 'p', 'class="lead"')}</section>
@@ -469,6 +471,7 @@ function giftPage() {
   ${tx('tapStar', 'p', 'class="lead" id="tap"')}
   <div id="reveal" class="reveal" tabindex="-1" hidden>
     <blockquote class="ded"><p id="ded"></p><footer id="signed"></footer></blockquote>
+    <figure class="greeting" id="greeting" hidden><figcaption id="g-from"></figcaption><video id="g-video" controls playsinline preload="none"></video><p class="note" id="g-note"></p></figure>
     <p class="verse" id="verse"></p>
     <p class="from" id="from"></p>
     ${tx('yearBody', 'p')}

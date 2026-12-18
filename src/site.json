@@ -16,5 +16,6 @@
     "scheme": "dailybible",
     "androidPackage": "app.dailybible"
   },
-  "portal": "https://d33aipnsed42cz.cloudfront.net"
+  "portal": "https://d33aipnsed42cz.cloudfront.net",
+  "greetings": "https://dailybible-dev-creator-greetings-588071187601.s3.eu-central-1.amazonaws.com"
 }

@@ -32,6 +32,8 @@
     "starLabel": "Louvri kado a",
     "signed": "— {name}",
     "fromGiver": "Yon kado {name} ba ou",
+    "greetingFrom": "Yon salitasyon {name} voye ba ou",
+    "greetingNotFilm": "{name} anrejistre l. Li pa fè pati fim biblik la.",
     "yearBody": "Tout Bib la, mo pou mo: anviwon 80 èdtan videyo, yon pasaj chak jou pandan yon ane. Fim, odyo oswa tèks. Pa gen peman, li pa renouvle.",
     "claim": "Louvri kado mwen nan aplikasyon an",
     "claimed": "Yo deja louvri kado sa a. W ap jwenn li nan aplikasyon an, nan Paramèt.",
