@@ -32,6 +32,8 @@
     "starLabel": "Abrir o presente",
     "signed": "— {name}",
     "fromGiver": "Um presente de {name}",
+    "greetingFrom": "Uma saudação de {name}",
+    "greetingNotFilm": "Gravada por {name}. Não faz parte do filme bíblico.",
     "yearBody": "Um ano de trechos diários da Bíblia: filme, áudio ou texto. Sem pagamento e sem renovação.",
     "claim": "Abrir meu presente no app",
     "claimed": "Este presente já foi aberto. Você vai encontrá-lo no app, em Configurações.",

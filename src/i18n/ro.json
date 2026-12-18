@@ -32,6 +32,8 @@
     "starLabel": "Deschide darul",
     "signed": "— {name}",
     "fromGiver": "Un dar de la {name}",
+    "greetingFrom": "Un salut de la {name}",
+    "greetingNotFilm": "Înregistrat de {name}. Nu face parte din filmul biblic.",
     "yearBody": "Un an de pasaje zilnice din Biblie: film, audio sau text. Fără plată, fără reînnoire.",
     "claim": "Deschide-mi darul în aplicație",
     "claimed": "Acest dar a fost deja deschis. Îl găsești în aplicație, la Setări.",

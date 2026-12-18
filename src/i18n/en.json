@@ -45,6 +45,8 @@
     "starLabel": "Open the gift",
     "signed": "— {name}",
     "fromGiver": "A gift from {name}",
+    "greetingFrom": "A greeting from {name}",
+    "greetingNotFilm": "Recorded by {name}. It is not part of the Bible film.",
     "yearBody": "A year of daily Bible passages: film, audio or text. No payment, nothing renews.",
     "claim": "Open my gift in the app",
     "claimed": "This gift has already been opened. You will find it in the app, under Settings.",

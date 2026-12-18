@@ -32,6 +32,8 @@
     "starLabel": "Buksan ang regalo",
     "signed": "— {name}",
     "fromGiver": "Regalo mula kay {name}",
+    "greetingFrom": "Pagbati mula kay {name}",
+    "greetingNotFilm": "Ni-record ni {name}. Hindi ito bahagi ng pelikula ng Bibliya.",
     "yearBody": "Isang taon ng pang-araw-araw na talata ng Bibliya: pelikula, audio o teksto. Walang bayad, hindi nagre-renew.",
     "claim": "Buksan ang regalo ko sa app",
     "claimed": "Nabuksan na ang regalong ito. Makikita mo ito sa app, sa Mga setting.",

@@ -39,6 +39,12 @@
       text('signed', L.fill(C.signed, { name: gift.giverName }));
       text('verse', C.verses[gift.verse] || '');
       text('from', L.fill(C.fromGiver, { name: gift.giverName }));
+      if (gift.greeting) {
+        // FR-CRE-007: labelled with the creator's name, never as part of the Bible film.
+        text('g-from', L.fill(C.greetingFrom, { name: gift.greeting.name }));
+        text('g-note', L.fill(C.greetingNotFilm, { name: gift.greeting.name }));
+        $('g-video').setAttribute('aria-label', L.fill(C.greetingFrom, { name: gift.greeting.name }));
+      }
     }
   }
   L.onChange(render);
@@ -92,6 +98,15 @@
         show('waiting');
       } else if (g.status === 'open') {
         text('ded', g.dedication || '');
+        var gr = g.greeting;
+        if (gr && /^https:\/\//.test(gr.url)) {
+          var v = $('g-video');
+          // The clip loads only when played; a link that fails (expired, offline) hides it.
+          v.addEventListener('error', function () { $('greeting').hidden = true; });
+          if (gr.poster && /^https:\/\//.test(gr.poster)) v.poster = gr.poster;
+          v.src = gr.url;
+          $('greeting').hidden = false;
+        }
         $('claimed').hidden = !g.claimed;
         show('open');
         star.addEventListener('click', function () {

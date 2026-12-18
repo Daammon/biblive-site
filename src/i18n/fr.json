@@ -32,6 +32,8 @@
     "starLabel": "Ouvrir le cadeau",
     "signed": "— {name}",
     "fromGiver": "Un cadeau offert par {name}",
+    "greetingFrom": "Un message vidéo de {name}",
+    "greetingNotFilm": "Enregistré par {name}. Il ne fait pas partie du film biblique.",
     "yearBody": "Une année de passages quotidiens de la Bible : film, audio ou texte. Aucun paiement, aucun renouvellement.",
     "claim": "Ouvrir mon cadeau dans l’app",
     "claimed": "Ce cadeau a déjà été ouvert. Vous le retrouverez dans l’app, dans Réglages.",
